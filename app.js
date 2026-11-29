@@ -362,14 +362,87 @@
 
   // Shower Blessings Petals Burst
   const showerBtn = document.getElementById('showerBtn');
+  const blessingCountEl = document.getElementById('blessingCount');
+  const supabaseUrl = 'https://cygsbpazntbickizqfyg.supabase.co';
+  const supabasePublishableKey = 'sb_publishable_f4D6o1hMO9TBq8QScLPcOw_9gUkiKSx';
+  let blessingCount = null;
+
+  function setBlessingCount(count) {
+    if (!Number.isSafeInteger(count) || count < 0) {
+      throw new Error('Supabase returned an invalid blessing count');
+    }
+
+    blessingCount = Math.max(blessingCount || 0, count);
+    if (blessingCountEl) {
+      blessingCountEl.textContent = `Blessings showered: ${blessingCount}`;
+    }
+  }
+
+  async function loadBlessingCount() {
+    const response = await fetch(
+      `${supabaseUrl}/rest/v1/blessing_counter?id=eq.1&select=count`,
+      {
+        headers: {
+          apikey: supabasePublishableKey,
+          Authorization: `Bearer ${supabasePublishableKey}`
+        }
+      }
+    );
+    if (!response.ok) {
+      throw new Error(`Supabase count request failed (${response.status})`);
+    }
+
+    const rows = await response.json();
+    if (!Array.isArray(rows) || rows.length !== 1) {
+      throw new Error('Supabase blessing counter row was not found');
+    }
+    setBlessingCount(rows[0].count);
+  }
+
+  async function recordBlessing() {
+    const response = await fetch(`${supabaseUrl}/rest/v1/rpc/increment_blessing_count`, {
+      method: 'POST',
+      headers: {
+        apikey: supabasePublishableKey,
+        Authorization: `Bearer ${supabasePublishableKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: '{}'
+    });
+    if (!response.ok) {
+      throw new Error(`Supabase increment request failed (${response.status})`);
+    }
+
+    setBlessingCount(await response.json());
+  }
+
+  if (blessingCountEl) {
+    loadBlessingCount().catch((error) => {
+      console.error('Unable to load the shared blessing count.', error);
+      blessingCountEl.textContent = 'Blessing count unavailable';
+    });
+  }
+
   if (showerBtn) {
-    showerBtn.addEventListener('click', () => {
+    showerBtn.addEventListener('click', async () => {
+      showerBtn.disabled = true;
+      showerBtn.setAttribute('aria-busy', 'true');
       if (!prefersReduced) {
         for (let i = 0; i < 42; i++) {
           petals.push(spawnPetal(true));
         }
       }
-      showToast('Thank you for your warm blessings! ❀');
+
+      try {
+        await recordBlessing();
+        showToast('Thank you for your warm blessings! ❀');
+      } catch (error) {
+        console.error('Unable to record the blessing.', error);
+        showToast('Could not record your blessing. Please try again.');
+      } finally {
+        showerBtn.disabled = false;
+        showerBtn.removeAttribute('aria-busy');
+      }
     });
   }
 
