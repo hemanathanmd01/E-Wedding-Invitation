@@ -2,254 +2,543 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SyncBeat // Doubly Linked List Music Player</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gangashree &amp; Sathish — Tamil Nadu Wedding Invitation | Feb 12, 2027</title>
+  <meta name="description" content="With joyful hearts, join Gangashree &amp; Sathish for their Subha Muhurtham on Friday, February 12th, 2027 at 8:30 AM at Subam Mahal AC, Kulithalai, Karur.">
+  <meta name="theme-color" content="#5b0e26">
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:title" content="Gangashree &amp; Sathish — Wedding Invitation">
+  <meta property="og:description" content="Subha Muhurtham: Friday, February 12th, 2027 at 8:30 AM · Subam Mahal AC, No. 5, Periyar Nagar Road, Kulithalai, Karur.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Regal Display + Editorial Serif + Tamil Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-container">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="logo-area">
-        <div class="brand-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 18V5l12-2v13"></path>
-            <circle cx="6" cy="18" r="3"></circle>
-            <circle cx="18" cy="16" r="3"></circle>
-          </svg>
-        </div>
-        <div>
-          <h1>SyncBeat <span class="badge dsa-badge">Doubly Linked List</span></h1>
-          <p class="subtitle">Interactive Music Player &amp; Data Structure Visualizer</p>
-        </div>
-      </div>
-      
-      <div class="header-badges">
-        <div class="stat-pill">
-          <span class="label">Total Nodes:</span>
-          <span class="value" id="nodeCount">0</span>
-        </div>
-        <div class="stat-pill">
-          <span class="label">Mode:</span>
-          <span class="value highlight" id="listModeLabel">Linear DLL</span>
-        </div>
-        <button class="toggle-mode-btn" id="toggleCircularBtn" title="Toggle between Linear and Circular Doubly Linked List">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-          </svg>
-          <span id="circularBtnText">Make Circular</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Content Grid -->
-    <main class="main-grid">
-      <!-- Left Column: Player Deck -->
-      <section class="player-card">
-        <div class="now-playing-header">
-          <span class="live-indicator">
-            <span class="dot"></span> NOW PLAYING
-          </span>
-          <span class="node-address" id="currentNodeAddress">Node: NULL</span>
-        </div>
-
-        <div class="album-art-wrapper">
-          <div class="vinyl-disc" id="vinylDisc">
-            <div class="vinyl-grooves"></div>
-            <div class="vinyl-center" id="vinylCenter">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon>
-              </svg>
-            </div>
-          </div>
-          <!-- Audio visualizer bars -->
-          <div class="audio-bars" id="audioBars">
-            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-          </div>
-        </div>
-
-        <div class="track-details">
-          <h2 class="track-title" id="trackTitle">No Track Selected</h2>
-          <p class="track-artist" id="trackArtist">Add songs to start playlist</p>
-        </div>
-
-        <!-- Progress Bar -->
-        <div class="progress-section">
-          <div class="progress-bar-container" id="progressBarContainer">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-          <div class="time-display">
-            <span id="currentTimeText">0:00</span>
-            <span id="durationText">0:00</span>
-          </div>
-        </div>
-
-        <!-- Media Controls (Direct DLL pointer operations) -->
-        <div class="player-controls">
-          <button class="ctrl-btn" id="prevBtn" title="Previous Track (current = current.prev) [O(1)]">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="19 20 9 12 19 4 19 20"></polygon>
-              <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="3"></line>
-            </svg>
-          </button>
-
-          <button class="ctrl-btn play-main-btn" id="playPauseBtn" title="Play / Pause Synthesizer">
-            <svg id="playIcon" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5 3 19 12 5 21 5 3"></polygon>
-            </svg>
-            <svg id="pauseIcon" class="hidden" width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="4" width="4" height="16"></rect>
-              <rect x="14" y="4" width="4" height="16"></rect>
-            </svg>
-          </button>
-
-          <button class="ctrl-btn" id="nextBtn" title="Next Track (current = current.next) [O(1)]">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="5 4 15 12 5 20 5 4"></polygon>
-              <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="3"></line>
-            </svg>
-          </button>
-        </div>
-
-        <div class="extra-controls">
-          <div class="volume-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-            </svg>
-            <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7">
-          </div>
-          <button class="shuffle-btn" id="reverseListBtn" title="Reverse entire Doubly Linked List by swapping next & prev pointers">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="17 1 21 5 17 9"></polyline>
-              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-              <polyline points="7 23 3 19 7 15"></polyline>
-              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-            </svg>
-            Reverse DLL
-          </button>
-        </div>
-      </section>
-
-      <!-- Right Column: Visualizer & Operations -->
-      <section class="dsa-workbench">
-        <!-- Visualizer Area -->
-        <div class="visualizer-card">
-          <div class="card-header">
-            <div class="title-with-desc">
-              <h3>Memory &amp; Pointer Graph</h3>
-              <span class="subtext">Live view of Nodes with <code>prev</code> and <code>next</code> memory links</span>
-            </div>
-            <div class="legend">
-              <span class="legend-item"><span class="badge badge-head">HEAD</span> First Node</span>
-              <span class="legend-item"><span class="badge badge-tail">TAIL</span> Last Node</span>
-              <span class="legend-item"><span class="badge badge-current">CURRENT</span> Pointer</span>
-            </div>
-          </div>
-
-          <div class="list-canvas-wrapper" id="listCanvasWrapper">
-            <div class="list-canvas" id="listCanvas">
-              <!-- Dynamically populated nodes -->
-            </div>
-          </div>
-        </div>
-
-        <!-- Operations Panel -->
-        <div class="operations-grid">
-          <!-- Insertion Card -->
-          <div class="tool-card">
-            <h4><span class="icon">➕</span> Insert Track</h4>
-            <div class="form-group">
-              <input type="text" id="songTitleInput" placeholder="Song Title (e.g. Electric Dreams)" class="form-input">
-              <input type="text" id="songArtistInput" placeholder="Artist Name (e.g. Daft Wave)" class="form-input">
-            </div>
-            <div class="btn-group-row">
-              <button class="action-btn insert-head-btn" id="insertHeadBtn" title="Insert at beginning: O(1)">
-                + Insert at Head
-              </button>
-              <button class="action-btn insert-tail-btn" id="insertTailBtn" title="Insert at end: O(1)">
-                + Insert at Tail
-              </button>
-            </div>
-            <div class="insert-pos-row">
-              <input type="number" id="songPosInput" placeholder="Index (0-based)" min="0" class="form-input pos-input">
-              <button class="action-btn insert-pos-btn" id="insertPosBtn" title="Insert at specific index: O(n)">
-                Insert at Index
-              </button>
-            </div>
-          </div>
-
-          <!-- Deletion & Search Card -->
-          <div class="tool-card">
-            <h4><span class="icon">🗑️</span> Deletion &amp; Traversal</h4>
-            <div class="btn-group-row">
-              <button class="action-btn delete-cur-btn" id="deleteCurrentBtn" title="Delete currently playing node: O(1)">
-                Delete Current Track
-              </button>
-              <button class="action-btn delete-head-btn" id="deleteHeadBtn" title="Delete head node: O(1)">
-                Delete Head
-              </button>
-              <button class="action-btn delete-tail-btn" id="deleteTailBtn" title="Delete tail node: O(1)">
-                Delete Tail
-              </button>
-            </div>
-            
-            <div class="search-row">
-              <input type="text" id="searchInput" placeholder="Search song title..." class="form-input">
-              <button class="action-btn search-btn" id="searchBtn" title="Linear search across DLL: O(n)">
-                🔍 Find &amp; Play
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Algorithm & Complexity Breakdown -->
-        <div class="dsa-info-card">
-          <div class="info-header">
-            <h4><span class="icon">⚡</span> Complexity &amp; Pointer Execution</h4>
-            <div class="complexity-tags">
-              <span class="tag-label">Time:</span>
-              <span class="complexity-badge" id="timeComplexity">O(1)</span>
-              <span class="tag-label">Space:</span>
-              <span class="complexity-badge" id="spaceComplexity">O(1)</span>
-            </div>
-          </div>
-          
-          <div class="explanation-box">
-            <p class="operation-name" id="lastOpName">Operation: Ready</p>
-            <pre class="code-snippet"><code id="codeSnippet">// Pointer assignments will appear here live when you perform operations!
-// Example:
-newNode->prev = tail;
-tail->next = newNode;
-tail = newNode;</code></pre>
-          </div>
-
-          <!-- Operation Audit Log -->
-          <div class="audit-log-container">
-            <div class="audit-log-header">
-              <span>Execution History</span>
-              <button class="clear-log-btn" id="clearLogBtn">Clear</button>
-            </div>
-            <div class="audit-log" id="auditLog">
-              <div class="log-entry system">[System] Initialized Doubly Linked List with sample tracks.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="app-footer">
-      <p>Data Structures Project • Doubly Linked List (DLL) Architecture • Pointer-safe node mutations</p>
-    </footer>
+  <!-- Top Silk-Gold Scroll Progress Ribbon -->
+  <div class="scroll-ribbon" aria-hidden="true">
+    <div class="scroll-ribbon__fill" id="scrollProgress"></div>
   </div>
 
-  <script src="app.js"></script>
+  <!-- Desktop Chapter Rail Navigation -->
+  <nav class="chapter-rail" aria-label="Invitation Chapters">
+    <a href="#opening" class="rail-dot is-active" data-section="opening" aria-label="Opening">
+      <span class="rail-dot__label">Opening</span>
+    </a>
+    <a href="#couple" class="rail-dot" data-section="couple" aria-label="The Couple">
+      <span class="rail-dot__label">Couple</span>
+    </a>
+    <a href="#muhurtham" class="rail-dot" data-section="muhurtham" aria-label="Muhurtham">
+      <span class="rail-dot__label">Muhurtham</span>
+    </a>
+    <a href="#venue" class="rail-dot" data-section="venue" aria-label="Venue">
+      <span class="rail-dot__label">Subam Mahal</span>
+    </a>
+    <a href="#blessings" class="rail-dot" data-section="blessings" aria-label="Blessings">
+      <span class="rail-dot__label">Blessings</span>
+    </a>
+  </nav>
+
+  <!-- Floating Music & Quick Jump Controls -->
+  <div class="floating-controls">
+    <button type="button" class="music-btn" id="musicToggle" aria-pressed="false" aria-label="Toggle wedding music">
+      <span class="music-btn__bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="music-btn__text">Music</span>
+    </button>
+    <a href="#venue" class="quick-venue-btn" aria-label="Jump to Venue Directions">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M12 21s-7-5.6-7-11.5a7 7 0 1 1 14 0C19 15.4 12 21 12 21z"/>
+        <circle cx="12" cy="9.5" r="2.5"/>
+      </svg>
+      <span>Venue</span>
+    </a>
+  </div>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/audio.m4a" type="audio/mp4">
+  </audio>
+
+  <!-- Falling Jasmine & Marigold Petals Canvas -->
+  <canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- =========================================================
+         CHAPTER 1: PINNED SACRED OPENING & BANANA LEAF CURTAINS
+         ========================================================= -->
+    <section id="opening" class="scene-opening" data-scroll-scene="opening">
+      <div class="opening-sticky">
+        <!-- Temple Sky & Sunbeam Halo -->
+        <div class="opening-backdrop" aria-hidden="true">
+          <div class="sunbeam-halo" data-scrub="halo"></div>
+          <div class="silk-weave-pattern"></div>
+        </div>
+
+        <!-- Mango Leaf & Marigold Thoranam Garland -->
+        <div class="thoranam-banner" data-scrub="thoranam" aria-hidden="true">
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="thoranam-svg">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#b88424"/>
+                <stop offset="50%" stop-color="#f7da86"/>
+                <stop offset="100%" stop-color="#b88424"/>
+              </linearGradient>
+              <linearGradient id="mangoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3f8f4e"/>
+                <stop offset="100%" stop-color="#17492a"/>
+              </linearGradient>
+            </defs>
+            <!-- Draped Silk Rope -->
+            <path d="M0,12 Q150,55 300,14 T600,14 T900,14 T1200,12" fill="none" stroke="url(#goldGrad)" stroke-width="5"/>
+            <!-- Mango Leaves & Marigold Clusters -->
+            <g fill="url(#mangoGrad)">
+              <path d="M40,20 Q55,78 40,94 Q25,78 40,20Z"/>
+              <path d="M110,32 Q125,88 110,104 Q95,88 110,32Z"/>
+              <path d="M180,35 Q195,90 180,106 Q165,90 180,35Z"/>
+              <path d="M250,24 Q265,80 250,96 Q235,80 250,24Z"/>
+              <path d="M350,22 Q365,78 350,94 Q335,78 350,22Z"/>
+              <path d="M420,34 Q435,88 420,104 Q405,88 420,34Z"/>
+              <path d="M490,34 Q505,88 490,104 Q475,88 490,34Z"/>
+              <path d="M560,22 Q575,78 560,94 Q545,78 560,22Z"/>
+              <path d="M640,22 Q655,78 640,94 Q625,78 640,22Z"/>
+              <path d="M710,34 Q725,88 710,104 Q695,88 710,34Z"/>
+              <path d="M780,34 Q795,88 780,104 Q765,88 780,34Z"/>
+              <path d="M850,22 Q865,78 850,94 Q835,78 850,22Z"/>
+              <path d="M950,24 Q965,80 950,96 Q935,80 950,24Z"/>
+              <path d="M1020,35 Q1035,90 1020,106 Q1005,90 1020,35Z"/>
+              <path d="M1090,32 Q1105,88 1090,104 Q1075,88 1090,32Z"/>
+              <path d="M1160,20 Q1175,78 1160,94 Q1145,78 1160,20Z"/>
+            </g>
+            <!-- Marigold & Jasmine Beads -->
+            <g>
+              <circle cx="75" cy="30" r="8" fill="#f3a623"/>
+              <circle cx="145" cy="40" r="9" fill="#fdf6e3"/>
+              <circle cx="215" cy="34" r="8" fill="#e25822"/>
+              <circle cx="300" cy="18" r="11" fill="#f3a623"/>
+              <circle cx="385" cy="34" r="8" fill="#fdf6e3"/>
+              <circle cx="455" cy="40" r="9" fill="#e25822"/>
+              <circle cx="525" cy="32" r="8" fill="#f3a623"/>
+              <circle cx="600" cy="20" r="12" fill="#f3a623"/>
+              <circle cx="675" cy="32" r="8" fill="#fdf6e3"/>
+              <circle cx="745" cy="40" r="9" fill="#e25822"/>
+              <circle cx="815" cy="34" r="8" fill="#f3a623"/>
+              <circle cx="900" cy="18" r="11" fill="#f3a623"/>
+              <circle cx="985" cy="34" r="8" fill="#fdf6e3"/>
+              <circle cx="1055" cy="40" r="9" fill="#e25822"/>
+              <circle cx="1125" cy="30" r="8" fill="#f3a623"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Dravidian Temple Gopuram Rising Silhouette -->
+        <div class="gopuram-horizon" data-scrub="gopuram" aria-hidden="true">
+          <svg viewBox="0 0 900 320" class="gopuram-svg" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <linearGradient id="gopuramGold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f4d47c" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#641028" stop-opacity="0.1"/>
+              </linearGradient>
+            </defs>
+            <!-- Central Tiered Gopuram -->
+            <g fill="url(#gopuramGold)" stroke="#d4a243" stroke-opacity="0.45" stroke-width="1.2">
+              <!-- Kalasam Finials -->
+              <circle cx="430" cy="24" r="4"/>
+              <circle cx="450" cy="20" r="5"/>
+              <circle cx="470" cy="24" r="4"/>
+              <path d="M412,38 L488,38 L496,52 L404,52 Z"/>
+              <!-- Tiered Roofs -->
+              <rect x="394" y="52" width="112" height="24" rx="3"/>
+              <rect x="378" y="76" width="144" height="28" rx="3"/>
+              <rect x="360" y="104" width="180" height="32" rx="3"/>
+              <rect x="340" y="136" width="220" height="38" rx="3"/>
+              <rect x="318" y="174" width="264" height="46" rx="3"/>
+              <rect x="292" y="220" width="316" height="100"/>
+              <!-- Gateway Arch -->
+              <path d="M412,320 L412,248 Q450,224 488,248 L488,320 Z" fill="#3a0717" fill-opacity="0.75"/>
+              <!-- Side Mandapam Pillars & Palm Silhouettes -->
+              <path d="M40,320 L40,260 L292,260 L292,320 Z" fill-opacity="0.22"/>
+              <path d="M608,320 L608,260 L860,260 L860,320 Z" fill-opacity="0.22"/>
+              <!-- Palm Trees Left & Right -->
+              <path d="M120,320 Q132,220 118,155" fill="none" stroke="#d4a243" stroke-opacity="0.35" stroke-width="5"/>
+              <path d="M118,155 Q78,132 50,162 M118,155 Q85,112 62,124 M118,155 Q122,108 148,125 M118,155 Q155,134 176,160" fill="none" stroke="#d4a243" stroke-opacity="0.35" stroke-width="3"/>
+              <path d="M780,320 Q768,220 782,155" fill="none" stroke="#d4a243" stroke-opacity="0.35" stroke-width="5"/>
+              <path d="M782,155 Q822,132 850,162 M782,155 Q815,112 838,124 M782,155 Q778,108 752,125 M782,155 Q745,134 724,160" fill="none" stroke="#d4a243" stroke-opacity="0.35" stroke-width="3"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Kanjeevaram Gold Border Frame -->
+        <div class="temple-frame" aria-hidden="true"></div>
+
+        <!-- Center Sacred Typography -->
+        <div class="opening-center" data-scrub="heroText">
+          <div class="pillaiyar-suzhi" aria-label="Pillaiyar Suzhi auspicious symbol">
+            <span class="ta">௨</span>
+          </div>
+
+          <p class="tamil-heading ta"><strong>திருமண அழைப்பிதழ்</strong></p>
+          <p class="eyebrow">A Sacred Tamil Wedding Celebration</p>
+
+          <!-- Ornamental Divider with Twin Kuthuvilakku Lamps -->
+          <div class="lamps-divider" aria-hidden="true">
+            <svg class="lamp-svg" viewBox="0 0 60 80">
+              <path d="M30,8 Q36,18 30,24 Q24,18 30,8 Z" fill="#ffd966" class="lamp-flame"/>
+              <path d="M18,28 Q30,36 42,28 L36,38 L24,38 Z" fill="#d4a243"/>
+              <rect x="27" y="38" width="6" height="24" fill="#d4a243"/>
+              <path d="M14,68 Q30,58 46,68 L48,74 L12,74 Z" fill="#b88424"/>
+            </svg>
+            <span class="gold-rule"></span>
+            <svg class="lotus-emblem" viewBox="0 0 64 44">
+              <path d="M32,4 C37,16 37,28 32,36 C27,28 27,16 32,4Z" fill="#f3d37a"/>
+              <path d="M32,36 C22,30 16,18 18,10 C25,14 30,24 32,36Z" fill="#d4a243"/>
+              <path d="M32,36 C42,30 48,18 46,10 C39,14 34,24 32,36Z" fill="#d4a243"/>
+              <path d="M32,36 C16,36 8,28 6,19 C16,20 24,27 32,36Z" fill="#b88424"/>
+              <path d="M32,36 C48,36 56,28 58,19 C48,20 40,27 32,36Z" fill="#b88424"/>
+            </svg>
+            <span class="gold-rule"></span>
+            <svg class="lamp-svg" viewBox="0 0 60 80">
+              <path d="M30,8 Q36,18 30,24 Q24,18 30,8 Z" fill="#ffd966" class="lamp-flame"/>
+              <path d="M18,28 Q30,36 42,28 L36,38 L24,38 Z" fill="#d4a243"/>
+              <rect x="27" y="38" width="6" height="24" fill="#d4a243"/>
+              <path d="M14,68 Q30,58 46,68 L48,74 L12,74 Z" fill="#b88424"/>
+            </svg>
+          </div>
+
+          <h1 class="hero-names">
+            <span class="name-line">M.GANGASHREE</span>
+            <span class="amp-line">
+              <span class="amp-rule"></span>
+              <span class="amp">&amp;</span>
+              <span class="amp-rule"></span>
+            </span>
+            <span class="name-line">K.SATHISH</span>
+          </h1>
+
+          <p class="tamil-names ta">கங்காஸ்ரீ &nbsp;❀&nbsp; சதீஷ்</p>
+
+          <div class="hero-date-pill">
+            <span>FRIDAY, FEBRUARY 12TH, 2027</span>
+            <span class="dot">•</span>
+            <span>8:30 AM</span>
+            <span class="dot">•</span>
+            <span>SUBAM MAHAL AC, KULITHALAI</span>
+          </div>
+        </div>
+
+        <!-- Scroll Invitation Prompt -->
+        <div class="scroll-cue" data-scrub="scrollCue">
+          <span class="ta">மணவிழா அழைப்பு · கீழே பார்க்கவும்</span>
+          <span class="scroll-cue__en">SCROLL TO UNVEIL</span>
+          <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 2: THE COUPLE PORTRAIT & KOLAM MANDALA
+         ========================================================= -->
+    <section id="couple" class="scene-couple parchment-section" data-scroll-scene="couple">
+      <div class="section-inner couple-grid">
+        <!-- Left / Top: Illustrated Portrait inside Chettinad Arch -->
+        <div class="couple-visual" data-reveal="zoom">
+          <!-- Rotating Sikku Kolam SVG behind portrait -->
+          <svg class="kolam-wheel" data-scrub="kolamRotate" viewBox="0 0 320 320" aria-hidden="true">
+            <g fill="none" stroke="#b88424" stroke-width="1.4" stroke-opacity="0.45">
+              <circle cx="160" cy="160" r="146" stroke-dasharray="6 6"/>
+              <circle cx="160" cy="160" r="128"/>
+              <polygon points="160,18 282,160 160,302 38,160"/>
+              <polygon points="60,60 260,60 260,260 60,260"/>
+              <circle cx="160" cy="34" r="6" fill="#d4a243" fill-opacity="0.35"/>
+              <circle cx="286" cy="160" r="6" fill="#d4a243" fill-opacity="0.35"/>
+              <circle cx="160" cy="286" r="6" fill="#d4a243" fill-opacity="0.35"/>
+              <circle cx="34" cy="160" r="6" fill="#d4a243" fill-opacity="0.35"/>
+            </g>
+          </svg>
+
+          <!-- Scroll-Drawn Kolam Border Path -->
+          <div class="portrait-arch">
+            <svg class="arch-draw-svg" viewBox="0 0 420 560" aria-hidden="true">
+              <path class="draw-path" data-draw-path
+                    d="M24,536 L24,210 C24,95 110,24 210,24 C310,24 396,95 396,210 L396,536 Z"
+                    fill="none" stroke="#b88424" stroke-width="3"/>
+              <path class="draw-path" data-draw-path
+                    d="M38,522 L38,214 C38,108 118,40 210,40 C302,40 382,108 382,214 L382,522 Z"
+                    fill="none" stroke="#641028" stroke-width="1.5" stroke-dasharray="5 5"/>
+            </svg>
+            <div class="portrait-frame">
+              <img src="assets/couple-portrait.jpg"
+                   alt="Hand-painted portrait of Gangashree and Sathish"
+                   class="couple-img"
+                   loading="eager">
+            </div>
+            <div class="portrait-badge">
+              <span>Gangashree</span>
+              <span class="badge-heart">♥</span>
+              <span>Sathish</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right / Bottom: Bilingual Tamil & English Invitation Story -->
+        <div class="couple-story">
+          <p class="section-kicker ta" data-reveal="up">மணமக்கள்</p>
+          <h2 class="section-title" data-reveal="up" data-delay="1">Two Souls, One Sacred Bond</h2>
+          <div class="ornament-divider" data-reveal="up" data-delay="1" aria-hidden="true"></div>
+
+          <p class="tamil-blessing ta" data-reveal="up" data-delay="2">
+            எங்கள் பெரியோர்களின் ஆசியுடனும், இறைவனின் அருளுடனும், எங்கள் திருமண விழாவில் தாங்களும் தங்கள் குடும்பத்தினரும் கலந்து கொண்டு எங்களை வாழ்த்தி மகிழ அன்புடன் அழைக்கிறோம்.
+          </p>
+
+          <p class="editorial-copy" data-reveal="up" data-delay="2">
+            With the blessings of our elders and the grace of the Almighty, we cordially invite you and your family to join us in celebrating the beginning of our beautiful journey together.
+          </p>
+
+          <div class="monogram-cards" data-reveal="up" data-delay="3">
+            <article class="person-card">
+              <span class="person-role">THE BRIDE · மணமகள்</span>
+              <h3 class="person-name">GANGASHREE</h3>
+              <p class="person-ta ta">செல்வி கங்காஸ்ரீ</p>
+            </article>
+            <div class="knot-connector" aria-hidden="true">
+              <svg viewBox="0 0 60 60" class="thaali-knot-svg">
+                <circle cx="30" cy="30" r="24" fill="none" stroke="#d4a243" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <path d="M18,30 C18,20 30,20 30,30 C30,40 42,40 42,30 C42,20 30,20 30,30 C30,40 18,40 18,30Z"
+                      fill="none" stroke="#641028" stroke-width="2.4"/>
+              </svg>
+            </div>
+            <article class="person-card">
+              <span class="person-role">THE GROOM · மணமகன்</span>
+              <h3 class="person-name">SATHISH</h3>
+              <p class="person-ta ta">செல்வன் சதீஷ்</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 3: SUBHA MUHURTHAM DATE & LIVE COUNTDOWN
+         ========================================================= -->
+    <section id="muhurtham" class="scene-muhurtham maroon-section" data-scroll-scene="muhurtham">
+      <div class="temple-frame" aria-hidden="true"></div>
+      <div class="floating-leaf-accent floating-leaf-accent--left" data-scrub="parallaxLeft" aria-hidden="true">
+        <img src="assets/leaves/leaf_01.png" alt="">
+      </div>
+      <div class="floating-leaf-accent floating-leaf-accent--right" data-scrub="parallaxRight" aria-hidden="true">
+        <img src="assets/leaves/leaf_07.png" alt="">
+      </div>
+
+      <div class="section-inner muhurtham-wrap">
+        <p class="section-kicker section-kicker--gold ta" data-reveal="up">சுப முகூர்த்த நன்னாள்</p>
+        <h2 class="section-title section-title--light" data-reveal="up" data-delay="1">Save the Auspicious Morning</h2>
+
+        <div class="date-monument" data-reveal="zoom" data-delay="1">
+          <div class="date-side">
+            <span class="date-label">MONTH &amp; YEAR</span>
+            <span class="date-value">FEBRUARY 2027</span>
+            <span class="date-sub ta">வெள்ளிக்கிழமை · Friday</span>
+          </div>
+
+          <div class="date-center" data-scrub="dateScale">
+            <span class="date-ordinal">12<sup class="ord">TH</sup></span>
+          </div>
+
+          <div class="date-side date-side--right">
+            <span class="date-label">MUHURTHAM TIME</span>
+            <span class="date-value">8:30 AM</span>
+            <span class="date-sub">8:30 IN THE MORNING</span>
+          </div>
+        </div>
+
+        <p class="muhurtham-venue-line" data-reveal="up" data-delay="2">
+          Subam Mahal AC · No. 5, Periyar Nagar Road, Kulithalai, Karur
+        </p>
+
+        <!-- Live Countdown Grid -->
+        <div class="countdown-grid" id="countdownGrid" data-reveal="up" data-delay="2" aria-live="polite">
+          <div class="cd-box">
+            <span class="cd-num" id="cdDays">--</span>
+            <span class="cd-unit">Days</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cdHours">--</span>
+            <span class="cd-unit">Hours</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cdMins">--</span>
+            <span class="cd-unit">Minutes</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cdSecs">--</span>
+            <span class="cd-unit">Seconds</span>
+          </div>
+        </div>
+
+        <!-- Calendar Actions -->
+        <div class="cta-row" data-reveal="up" data-delay="3">
+          <a class="gold-btn" id="gcalBtn" target="_blank" rel="noopener noreferrer"
+             href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Gangashree+%26+Sathish+Wedding+Muhurtham&dates=20270212T030000Z/20270212T063000Z&details=Subha+Muhurtham+of+Gangashree+%26+Sathish+at+8%3A30+AM.&location=Subam+Mahal+AC%2C+No.+5%2C+Periyar+Nagar+Road%2C+Kulithalai%2C+Karur">
+            <span>Add to Google Calendar</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 4: VENUE & DIRECTIONS — SUBAM MAHAL AC
+         ========================================================= -->
+    <section id="venue" class="scene-venue maroon-section" data-scroll-scene="venue">
+      <div class="temple-frame" aria-hidden="true"></div>
+      <div class="section-inner venue-grid">
+        <div class="venue-details" data-reveal="left">
+          <p class="section-kicker section-kicker--gold ta">திருமண மண்டபம்</p>
+          <h2 class="section-title section-title--light">Wedding Venue</h2>
+          <div class="ornament-divider ornament-divider--left" aria-hidden="true"></div>
+
+          <div class="venue-card">
+            <h3 class="venue-name">Subam Mahal AC</h3>
+            <p class="venue-tamil ta">சுபம் மஹால் (குளிர்சாதன வசதி)</p>
+            <address class="venue-address">
+              No. 5, Periyar Nagar Road,<br>
+              Kulithalai, Karur,<br>
+              Tamil Nadu
+            </address>
+
+            <div class="venue-meta">
+              <div>
+                <span class="meta-label">DATE</span>
+                <strong>Friday, February 12th, 2027</strong>
+              </div>
+              <div>
+                <span class="meta-label">MUHURTHAM</span>
+                <strong>8:30 AM (Morning)</strong>
+              </div>
+            </div>
+
+            <div class="venue-actions">
+              <a href="https://share.google/bw0OuWI27ttednIVV"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="gold-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 21s-7-5.6-7-11.5a7 7 0 1 1 14 0C19 15.4 12 21 12 21z"/>
+                  <circle cx="12" cy="9.5" r="2.5"/>
+                </svg>
+                <span>Open in Google Maps</span>
+              </a>
+              <button type="button" class="outline-gold-btn" id="copyAddressBtn">
+                <span>Copy Address</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Illustrated Kulithalai / Subam Mahal Architectural Card -->
+        <div class="venue-illustration" data-reveal="right">
+          <div class="mandapam-card">
+            <svg viewBox="0 0 440 360" class="mandapam-svg" role="img" aria-label="Stylized illustration of Subam Mahal AC in Kulithalai">
+              <defs>
+                <linearGradient id="skyWarm" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b0918"/>
+                  <stop offset="100%" stop-color="#7c1936"/>
+                </linearGradient>
+                <linearGradient id="hallGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f5dc93"/>
+                  <stop offset="100%" stop-color="#c48f2a"/>
+                </linearGradient>
+              </defs>
+              <rect width="440" height="360" rx="18" fill="url(#skyWarm)"/>
+              <!-- Soft Golden Moon / Morning Sun -->
+              <circle cx="345" cy="76" r="34" fill="#f3d37a" fill-opacity="0.22"/>
+              <circle cx="345" cy="76" r="22" fill="#f7da86" fill-opacity="0.4"/>
+
+              <!-- Cauvery River Wave Band at Back -->
+              <path d="M0,256 Q110,242 220,256 T440,256 L440,360 L0,360 Z" fill="#2a0511"/>
+
+              <!-- Mahal Main Structure -->
+              <rect x="70" y="138" width="300" height="128" rx="6" fill="#faf1e2"/>
+              <path d="M56,142 L220,92 L384,142 Z" fill="url(#hallGold)"/>
+              <rect x="82" y="148" width="276" height="22" fill="#641028"/>
+              <text x="220" y="163" text-anchor="middle" fill="#f7da86" font-family="Cinzel, serif" font-size="11" letter-spacing="2">SUBAM MAHAL AC</text>
+
+              <!-- Mandapam Pillars & Grand Entrance -->
+              <rect x="96" y="170" width="14" height="96" fill="#e5d0ad"/>
+              <rect x="148" y="170" width="14" height="96" fill="#e5d0ad"/>
+              <rect x="278" y="170" width="14" height="96" fill="#e5d0ad"/>
+              <rect x="330" y="170" width="14" height="96" fill="#e5d0ad"/>
+              <path d="M184,266 L184,196 Q220,174 256,196 L256,266 Z" fill="#641028"/>
+              <path d="M192,266 L192,202 Q220,184 248,202 L248,266 Z" fill="#d4a243" fill-opacity="0.35"/>
+
+              <!-- Banana Trees at Entrance -->
+              <g fill="#2b6e44">
+                <ellipse cx="64" cy="212" rx="22" ry="9" transform="rotate(-24 64 212)"/>
+                <ellipse cx="74" cy="200" rx="20" ry="8" transform="rotate(20 74 200)"/>
+                <rect x="65" y="210" width="7" height="58" fill="#467a3f"/>
+
+                <ellipse cx="376" cy="212" rx="22" ry="9" transform="rotate(24 376 212)"/>
+                <ellipse cx="366" cy="200" rx="20" ry="8" transform="rotate(-20 366 200)"/>
+                <rect x="368" y="210" width="7" height="58" fill="#467a3f"/>
+              </g>
+
+              <!-- Road & Pin Banner -->
+              <rect x="0" y="266" width="440" height="94" fill="#23040e"/>
+              <path d="M180,266 L260,266 L310,360 L130,360 Z" fill="#3e0b1b"/>
+              <line x1="220" y1="274" x2="220" y2="352" stroke="#d4a243" stroke-width="2" stroke-dasharray="8 8" stroke-opacity="0.6"/>
+              <rect x="34" y="314" width="372" height="30" rx="15" fill="#23040e" fill-opacity="0.94" stroke="#d4a243" stroke-opacity="0.45"/>
+              <text x="220" y="334" text-anchor="middle" fill="#f3d37a" font-family="Cormorant Garamond, serif" font-size="14" letter-spacing="1.2">No. 5, Periyar Nagar Road · Kulithalai, Karur</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 6: BLESSINGS & INTERACTIVE PETAL SHOWER
+         ========================================================= -->
+    <section id="blessings" class="scene-blessings parchment-section" data-scroll-scene="blessings">
+      <div class="section-inner blessings-box">
+        <div class="kolam-crest" data-reveal="zoom" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="84" height="84">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#b88424" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <circle cx="60" cy="60" r="38" fill="none" stroke="#641028" stroke-width="1.5"/>
+            <path d="M60,18 L72,48 L102,60 L72,72 L60,102 L48,72 L18,60 L48,48 Z" fill="#d4a243" fill-opacity="0.25" stroke="#b88424" stroke-width="1.5"/>
+            <circle cx="60" cy="60" r="8" fill="#641028"/>
+          </svg>
+        </div>
+
+        <p class="section-kicker ta" data-reveal="up">எங்கள் திருமண அன்பழைப்பு  </p>
+        <h2 class="section-title" data-reveal="up" data-delay="1">Celebrate Our New Beginning</h2>
+        <p class="editorial-copy blessings-copy" data-reveal="up" data-delay="2">
+          We look forward to celebrating this special day with you. Your presence, love, and blessings will make our wedding even more memorable.
+        </p>
+        <p class="tamil-footer" data-reveal="up" data-delay="2">With Love,<br>Gangashree ♥ Sathish</p>
+
+        <div class="cta-row" data-reveal="up" data-delay="3">
+          <button type="button" class="maroon-btn" id="showerBtn">
+            <span>Shower Blessings</span>
+            <span aria-hidden="true">✿</span>
+          </button>
+          <button type="button" class="outline-maroon-btn" id="shareBtn">
+            <span>Share Invitation</span>
+          </button>
+        </div>
+        <p class="blessing-count" id="blessingCount" role="status" aria-live="polite">Blessings showered: loading…</p>
+
+        <p class="footer-meta">
+          Gangashree &amp; Sathish · Friday, February 12th, 2027 · 8:30 AM · Subam Mahal AC, Kulithalai, Karur
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
 </body>
 </html>
