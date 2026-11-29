@@ -452,6 +452,7 @@ a {
 
 .tamil-heading {
   font-size: clamp(18px, 3.2vw, 25px);
+  font-weight: 700;
   color: var(--gold-bright);
   margin-top: 6px;
 }
