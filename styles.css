@@ -1113,6 +1113,14 @@ a {
   margin-bottom: 14px;
 }
 
+.blessing-count {
+  margin-top: 18px;
+  color: var(--maroon);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .tamil-footer {
   font-size: clamp(19px, 3vw, 24px);
   color: var(--maroon);
