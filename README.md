@@ -1,6 +1,6 @@
-# Gangashree & Sathish Wedding Invitation
+# E-Wedding Invitation
 
-A responsive Tamil-English wedding invitation for Gangashree and Sathish, featuring a temple-inspired design, animated petals, wedding details, and a shared blessing counter.
+A responsive Tamil-English wedding invitation, featuring a temple-inspired design, animated petals, wedding details, and a shared blessing counter.
 
 **Live invitation:** [gangashresathishweddinginvitation.vercel.app](https://gangashresathishweddinginvitation.vercel.app/)
 
